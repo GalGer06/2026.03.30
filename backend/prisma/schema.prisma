@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Termek {
+  id          Int      @id @default(autoincrement())
+  nev         String
+  ar          Decimal  @db.Decimal(10, 2)
+  raktarDarab Int
+  szin        String
+  ertekeles   Decimal  @default(0) @db.Decimal(3, 1)
+  kiadasEv    Int
+  publikalt   Boolean  @default(false)
+}
